@@ -1,6 +1,11 @@
 {
   "name": "vefsidu",
   "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "browser-sync": "browser-sync start --server --files ./*",
+    "sass": ""
+  },
   "dependencies": {
     "browser-sync": "",
     "package.json": "^2.0.1",

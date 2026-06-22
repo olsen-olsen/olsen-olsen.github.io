@@ -162,6 +162,17 @@
     border-radius: 125px;
     // z-index: 1;
   }
+
+  &_telling {
+    background: #1A1A1A;
+    color: #FFF6E0;
+    border-left: 6px solid #FF3CAC;
+    padding: 22px 24px;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
 }
 
 .starline {
