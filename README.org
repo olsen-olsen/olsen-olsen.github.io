@@ -1,5 +1,20 @@
 * Project Try Github my HomePage
-** CSS
+** Styles
+*** CSS
+**** Ideal of neon fliker animation
 - An ideal of neon flicker animation is borrowed from https://codepen.io/DevchamploO/pen/NBWBGq
+**** Old font
+$font-main: 'Crimson Text', serif;
+$font-header-title: 'Lora', serif;
+$font-header-neon: 'Monoton', cursive;
+$font-main-title: "Allura", cursive;
+*** SCSS
+Variables (_variables.scss) → reusable values
+Mixins (_mixins.scss) → reusable CSS patterns
+Functions (_functions.scss) → reusable calculations
+** Node
+*** SCSS
+npx sass ./src/styles/styles.scss ./dist/styles.css
+*** Browser-sync
+npx browser-sync start --server --files "."
 ** Js
-** Prufu

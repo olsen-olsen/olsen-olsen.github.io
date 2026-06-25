@@ -1,8 +1,14 @@
+@use "variables" as *;
+
 .title {
   font-family: $font-main-title;
+  color: #C84B7D;
 
   &.menusection {
-    font-size: 4rem;
+    font-size: 3rem;
+    margin: 32px 0 12px 0;
+    text-shadow: 2px 3px 0 #FFD6E7;
+    line-height: 1;
 
     &.batar {
       display: flex;
@@ -38,7 +44,7 @@
       flex-direction: row;
 
       &_left .lysing {
-        font-size: 1rem;
+        font-size: 0.95rem;
       }
     }
   }
@@ -115,23 +121,38 @@
 }
 
 .nafn {
-  font-weight: bold;
-  font-size: 1.5rem;
+  font-family: $font-nafn-header;
+  font-weight: 400;
+  font-size: 1.2rem;
+}
+
+.lysing {
+  color: #8A7A8A;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 2px 0 4px 0;
 }
 
 .verd {
-  font-size: 1rem;
-  font-style: italic;
+  font-family: $font-nafn-header;
+  font-size: 0.95rem;
+  color: #2BAA95;
+  font-style: normal;
 
   &_litill {
-    font-size: 1rem;
-    margin-right: 10px;
-    font-style: italic;
+    font-family: $font-nafn-header;
+    font-size: 0.95rem;
+    font-size: 0.95rem;
+    color: #2BAA95;
+    margin-right: 30px;
+    font-style: normal;
   }
 
   &_stor {
-    font-size: 1rem;
-    font-style: italic;
+    font-family: $font-nafn-header;
+    font-size: 0.95rem;
+    color: #2BAA95;
+    font-style: normal;
   }
 
   &_storoglitill {
