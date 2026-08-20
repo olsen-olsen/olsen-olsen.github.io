@@ -1,13 +1,13 @@
 {
-  "OM015" : [400, "BBQ sósa"],
-  "OM013" : [400, "Ranch sósa"],
-  "OM014" : [400, "Chili majó"],
-  "O001" : [400, "Kokteilsósa"],
+  "OM015" : [450, "BBQ sósa"],
+  "OM013" : [450, "Ranch sósa"],
+  "OM014" : [450, "Chili majó"],
+  "O001" : [450, "Kokteilsósa"],
   "OM021" : [300, "Tómatsósa"],
-  "OM022" : [400, "Caesar dressing"],
+  "OM022" : [450, "Caesar dressing"],
   "OM023" : [550, "Bernaise sósa"],
   "OM007" : [450, "Buffalo sósa"],
-  "OM024" : [400, "Olsen sósa"],
-  "OM019" : [400, "Mangó sósa"],
+  "OM024" : [450, "Olsen sósa"],
+  "OM019" : [450, "Mangó sósa"],
   "OM020" : [400, "Majónes"]
 }
