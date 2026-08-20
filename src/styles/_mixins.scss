@@ -1,0 +1,18 @@
+// ─── Neon glow mixins for Neon light on top page ──────────────────────────────────────
+@mixin neon-text($color, $glow1, $glow2, $glow3) {
+  color: $color;
+  text-shadow:
+    0 0 7px  $color,
+    0 0 20px $glow1,
+    0 0 42px $glow2,
+    0 0 80px rgba($glow3, 0.38);
+}
+
+@mixin neon-box($color, $glow) {
+  border-color: $color;
+  box-shadow:
+    0 0 14px  $color,
+    0 0 38px  $glow,
+    0 0 75px  rgba($color, 0.22),
+    inset 0 0 28px rgba($color, 0.04);
+}

@@ -1,0 +1,179 @@
+// sign.scss
+
+// ─── Google Font ───────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+// ─── Variables ─────────────────────────────────────────────
+$font-neon:        'Pacifico', cursive;
+$bg-page:          #07090f;   // ← best background
+$bg-board:         #0b0b20;
+
+$color-border:     #ff2d78;
+$color-pink:       #ff6eb4;
+$color-cyan:       #00f5ff;
+$color-yellow:     #fff176;
+$color-red:        #ff4455;
+$color-corner:     #fff176;
+
+$tilt:             -5deg;
+$border-radius:    14px;
+
+// ─── Neon glow mixins ──────────────────────────────────────
+@mixin neon-text($color, $glow1, $glow2, $glow3) {
+  color: $color;
+  text-shadow:
+    0 0 7px  $color,
+    0 0 20px $glow1,
+    0 0 42px $glow2,
+    0 0 80px rgba($glow3, 0.38);
+}
+
+@mixin neon-box($color, $glow) {
+  border-color: $color;
+  box-shadow:
+    0 0 14px  $color,
+    0 0 38px  $glow,
+    0 0 75px  rgba($color, 0.22),
+    inset 0 0 28px rgba($color, 0.04);
+}
+
+// ─── Flicker animations ────────────────────────────────────
+@keyframes flicker-pink {
+  0%, 100% { opacity: 1; }
+  88%       { opacity: 1; }
+  89%       { opacity: 0.2; }
+  90%       { opacity: 1; }
+  95%       { opacity: 0.72; }
+  96%       { opacity: 1; }
+}
+
+@keyframes flicker-cyan {
+  0%, 100% { opacity: 1; }
+  55%       { opacity: 1; }
+  56%       { opacity: 0.4; }
+  57%       { opacity: 1; }
+}
+
+@keyframes flicker-since {
+  0%, 100% { opacity: 1; }
+  88%       { opacity: 1; }
+  89%       { opacity: 0.2; }
+  90%       { opacity: 1; }
+}
+
+// ─── Scene (full page or section) ─────────────────────────
+.scene {
+  background:      $bg-page;
+  min-height:      100vh;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  overflow:        hidden;
+  padding:         80px 40px;
+}
+
+// ─── Board ─────────────────────────────────────────────────
+.board {
+  display:       inline-block;
+  padding:       36px 56px 38px;
+  background:    $bg-board;
+  border:        3px solid $color-border;
+  border-radius: $border-radius;
+  transform:     rotate($tilt);
+  text-align:    center;
+  position:      relative;
+
+  @include neon-box($color-border, darken($color-border, 15%));
+
+  // inner border glow ring
+  &::before {
+    content:       '';
+    position:      absolute;
+    inset:         10px;
+    border:        1px solid rgba($color-border, 0.28);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  // ─── Corner dots ───────────────────────────────────────
+  &__corner {
+    position:      absolute;
+    width:         10px;
+    height:        10px;
+    background:    $color-corner;
+    border-radius: 50%;
+    box-shadow:    0 0 8px $color-corner, 0 0 20px darken($color-corner, 10%);
+
+    &--tl { top: 18px;    left:  18px; }
+    &--tr { top: 18px;    right: 18px; }
+    &--bl { bottom: 18px; left:  18px; }
+    &--br { bottom: 18px; right: 18px; }
+  }
+
+  // ─── "Olsen Olsen" names ───────────────────────────────
+  &__names {
+    font-family: $font-neon;
+    font-size:   64px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    display:     block;
+    line-height: 1;
+    animation:   flicker-pink 4.5s infinite;
+
+    @include neon-text($color-pink, #ff2d78, #cc0060, #ff2d78);
+
+    // Cyan second "Olsen"
+    &--cyan {
+      display: inline;
+      animation: flicker-cyan 6s infinite;
+      @include neon-text($color-cyan, #00ccee, #0099bb, #00ddff);
+    }
+  }
+
+  // ─── Divider ───────────────────────────────────────────
+  &__divider {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             10px;
+    margin:          10px auto 8px;
+  }
+
+  &__divider-line {
+    flex:       1;
+    height:     1.5px;
+    background: $color-border;
+    opacity:    0.65;
+    box-shadow: 0 0 6px $color-border, 0 0 14px darken($color-border, 10%);
+  }
+
+  &__divider-dot {
+    width:         6px;
+    height:        6px;
+    background:    $color-cyan;
+    border-radius: 50%;
+    box-shadow:    0 0 8px $color-cyan;
+  }
+
+  // ─── "Diner" ───────────────────────────────────────────
+  &__diner {
+    font-family:    $font-neon;
+    font-size:      48px;
+    letter-spacing: 10px;
+    display:        block;
+
+    @include neon-text($color-yellow, #ffee00, #ccbb00, #ffee00);
+  }
+
+  // ─── "síðan 1995" ──────────────────────────────────────
+  &__since {
+    font-family:    $font-neon;
+    font-size:      16px;
+    letter-spacing: 4px;
+    display:        block;
+    margin-top:     14px;
+    animation:      flicker-since 7s 1s infinite;
+
+    @include neon-text($color-red, #cc0022, #aa0011, #ff0000);
+  }
+}

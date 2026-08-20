@@ -1,7 +1,10 @@
 @use "header.scss";
 @use "main.scss";
 @use "footer.scss";
+@use "sass:color";
 @use "variables" as *;
+@use "mixins" as *;
+@use "animations" as *;
 @charset "utf-8";
 *,
 *::before,
@@ -20,4 +23,5 @@ html { /* stylelint-disable-line */
   padding: 30px 30px 0 30px;
   margin: 0 auto;
   background-color: #faebd7;
+  // background-color: #07090f;
 }
