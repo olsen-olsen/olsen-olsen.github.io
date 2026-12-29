@@ -91,9 +91,9 @@ const IMG_URL = new URL("../img/", DATA_URL);
 // Nhóm không có dòng nào ở đây (hoặc đặt null) -> hiện danh sách một cột, không ảnh.
 const PHOTOS = {
   // 01 Hamborgarar (Burgers)
-  hamborgarar: "hamborgari.png",
+  hamborgarar: "hamborgari",
   // 02 Stór hamborgarar (Big Burgers)
-  "stor-hamborgarar": "countryhonk.png",
+  "stor-hamborgarar": "countryhonk",
   // 03 Bátar (Hoagies)
   batar: "hoagies",
   // 04 Steikur og Fiskur (Steak and Fish, gồm cả Phở)
@@ -101,15 +101,15 @@ const PHOTOS = {
   // phần ngon nhất thì đổi thành: { file: "nautasteikur", shape: "tall", focus: "65% 35%", zoom: 1.2 }
   "steikur-og-fiskur": "nautasteikur",
   // 05 Samlokur (Sandwiches)        <- chép file src/img/samlokur.jpg
-  samlokur: "samlokur.png",
+  samlokur: "samlokur",
   // 06 Salat (Salads)               <- chép file src/img/salat.jpg
-  salat: "salat.png",
+  salat: "salat",
   // 07 Barnamatseðill (Kids menu)   <- chép file src/img/barnamatsedill.jpg
   barnamatsedill: "barnamatsedill",
   // 08 Meðlæti (Sides)              <- đã bỏ bao.jpg; chép file src/img/medlaeti.jpg
-  medlaeti: "kjuklingalundir2.png",
+  medlaeti: "kjuklingalundir2",
   // 09 Sósur (Sauces)               <- chép file src/img/sosur.jpg
-  sosur: "beer.jpg",
+  sosur: "beer",
   // 10 Eftirréttir (Desserts)       <- chép file src/img/eftirrett.jpg
   // Nhóm này chỉ hiện khi có món. Chưa có file ảnh thì nhóm vẫn hiện, chỉ không có ảnh.
   eftirrett: "eftirrett"
@@ -152,10 +152,10 @@ function onMissing(img, where, cleanup) {
 // ---- Bảng 2: thẻ "nổi bật" ở đầu trang: món nào (id món trong Excel) + ảnh nào. Chọn các món
 // có ảnh thật khớp với món đó; thêm/bớt dòng thoải mái, lưới tự chia đều.
 const FEATURED = [
-  { id: "beikon-egg-borgari", photo: "beikoneggkrullu.png" },
+  { id: "beikon-egg-borgari", photo: "beikoneggkrullu" },
   { id: "nautanudlusupa", photo: "pho" }, // thêm món này trong Excel (sheet items) thì thẻ mới hiện
   { id: "olsen-hradlestin", photo: "batur" },
-  { id: "djupsteiktur-fiskur", photo: "fiskur.png" }
+  { id: "djupsteiktur-fiskur", photo: "fiskur" }
 ];
 
 let data = null;
