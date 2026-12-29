@@ -1,0 +1,67 @@
+[
+  {
+    "date": "2026-12-24",
+    "closed": false,
+    "name": {
+      "is": "Aðfangadagur",
+      "en": "Christmas Eve",
+      "zh": "平安夜",
+      "pl": "Wigilia",
+      "vi": "Đêm Giáng sinh"
+    },
+    "open": "11:00",
+    "close": "23:00"
+  },
+  {
+    "date": "2026-12-25",
+    "closed": false,
+    "name": {
+      "is": "Jóladagur",
+      "en": "Christmas Day",
+      "zh": "圣诞节",
+      "pl": "Boże Narodzenie",
+      "vi": "Lễ Giáng sinh"
+    },
+    "open": "11:00",
+    "close": "18:00"
+  },
+  {
+    "date": "2026-12-26",
+    "closed": false,
+    "name": {
+      "is": "Annar í jólum",
+      "en": "Boxing Day",
+      "zh": "节礼日",
+      "pl": "Drugi dzień świąt",
+      "vi": "Ngày sau Giáng sinh"
+    },
+    "open": "11:00",
+    "close": "23:00"
+  },
+  {
+    "date": "2026-12-31",
+    "closed": false,
+    "name": {
+      "is": "Gamlársdagur",
+      "en": "New Year's Eve",
+      "zh": "跨年夜",
+      "pl": "Sylwester",
+      "vi": "Giao thừa Dương lịch"
+    },
+    "open": "11:00",
+    "close": "21:00"
+  },
+  {
+    "date": "2027-01-01",
+    "closed": false,
+    "name": {
+      "is": "Nýársdagur",
+      "en": "New Year's Day",
+      "zh": "元旦",
+      "pl": "Nowy Rok",
+      "vi": "Tết Dương lịch"
+    },
+    "open": "11:00",
+    "close": "23:00"
+  }
+]

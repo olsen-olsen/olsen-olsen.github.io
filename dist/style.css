@@ -1,0 +1,315 @@
+/* =====================================================================
+   Olsen Olsen Diner - giao diện chung cho 4 trang (index, matsedill,
+   enskumatsedill, umokkur). Viết tay, sửa trực tiếp file này.
+   Font (Archivo, DM Mono, Young Serif) được nạp bằng <link> trong
+   src/parts/setup.org, KHÔNG dùng @import ở đây: @import chặn hiển thị
+   trang cho tới khi tải xong, <link> + preconnect thì nhanh hơn.
+   ===================================================================== */
+
+:root {
+  --cream: #fbf0df;
+  --ink: #20394b;
+  --coral: #c96f68;
+  --sage: #a6aa91;
+  --line: rgba(32,57,75,.24);
+  --mono: "DM Mono", monospace;
+  --display: "Young Serif", Georgia, serif;
+  --sans: "Archivo", Arial, sans-serif;
+
+  /* ----- Token cho thanh menu danh mục (#nav) -----
+     Gom một chỗ để chỉnh một lần là áp dụng cho mọi cỡ màn hình.
+     --nav-size: clamp(min, linh hoạt, max) -> mobile 12px, tablet ~14px,
+                 desktop tối đa 15px (trước đây cố định 10px, quá nhỏ).
+     --nav-gap : khoảng cách giữa các mục, tăng dần 18px -> 40px theo màn hình.
+     --nav-h   : chiều cao thật của thanh menu. 56px chỉ là dự phòng, JS
+                 (syncNavHeight) ghi đè bằng số đo được để cuộn tới section
+                 không bị thanh sticky che mất tiêu đề. */
+  --nav-size: clamp(12px, .5vw + 10px, 15px);
+  --nav-gap: clamp(18px, 2.6vw, 40px);
+  --nav-h: 56px;
+}
+
+/* ----- Tiếng Trung: font Latin giữ nguyên, chữ Hán lùi về Noto/font hệ thống -----
+   Archivo, DM Mono, Young Serif không có chữ Hán; trình duyệt tự lùi về font kế
+   tiếp trong danh sách cho từng ký tự, nên tên riêng/giá tiền vẫn dùng font gốc.
+   Noto Sans/Serif SC chỉ được nạp ở trang tiếng Trung (xem kinverskumatsedill.org).
+   Dùng :lang(zh) thay vì class để cả link "中文" ở header (lang="zh-Hans") cũng đúng font. */
+:lang(zh) {
+  --sans: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "DM Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
+  --display: "Young Serif", "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+/* ----- Tiếng Việt: dấu thanh chồng (ế, ở, ặ...) -----
+   DM Mono và Young Serif có thể thiếu một số chữ Việt có dấu; trình duyệt lùi về font kế tiếp
+   cho từng ký tự thiếu. Roboto Mono và Noto Serif (nạp ở trang tiếng Việt, xem
+   vietnamskumatsedill.org) hỗ trợ đủ tiếng Việt nên dùng làm font dự phòng đồng bộ nét chữ. */
+:lang(vi) {
+  --mono: "DM Mono", "Roboto Mono", monospace;
+  --display: "Young Serif", "Noto Serif", Georgia, serif;
+}
+:lang(vi) h1 { line-height: 1.1; }
+/* letter-spacing âm của h1 làm chữ Hán dính nhau; chữ Hán không cần nén */
+:lang(zh) h1 { letter-spacing: 0; line-height: 1.15; }
+:lang(zh) .item-copy p { line-height: 1.7; }
+
+* { box-sizing: border-box; }
+/* scroll-padding-top = 0: trước đây nó cộng dồn với scroll-margin-top của
+   section khiến tiêu đề dừng quá thấp. Giờ chỉ dùng scroll-margin-top. */
+html { scroll-behavior: smooth; scroll-padding-top: 0; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+/* Viền focus cho người dùng bàn phím (truy cập); bản cũ chỉ có ở link thường */
+a:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+/* Giới hạn bề rộng trang ở 1320px rồi căn giữa. Trước đây 1720px: màn hình lớn hoặc khi zoom nhỏ thì
+   chữ rất bé, ảnh và danh sách cách xa nhau, nhiều khoảng trống. Muốn trang rộng/hẹp hơn chỉ sửa số này. */
+.content { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
+
+/* ===================== Header dùng chung (header.org) ===================== */
+/* auto 1fr auto: logo và cụm nút lấy đúng bề rộng cần thiết, menu chiếm phần giữa. (Trước là 1fr auto 1fr nên
+   cột nút bị ép hẹp -> nút Tripadvisor rớt xuống dòng khi trang rộng 1320px.) */
+.top { min-height: 154px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; border-bottom: 1px solid var(--line); }
+/* Logo: chữ rỗng viền xanh, căn giữa chữ phụ bên dưới */
+.logo { display: flex; flex-direction: column; align-items: center; text-align: center; width: max-content; line-height: .9; }
+.logo b { font-size: clamp(25px, 3vw, 38px); letter-spacing: -.075em; font-weight: 800; text-transform: uppercase; -webkit-text-stroke: 1px var(--ink); color: transparent; }
+.logo span { margin-top: 7px; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .22em; }
+.pages { display: flex; justify-content: center; gap: 24px; justify-self: center; }
+.pages a, #actions a { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.pages a:hover { color: var(--coral); }
+/* Trang hiện tại (JS gắn aria-current="page") sáng màu coral + gạch chân */
+.pages a[aria-current="page"] { color: var(--coral); text-decoration: underline; text-underline-offset: 6px; }
+/* Nút Chỉ đường / Google / Tripadvisor: JS đổ vào từ menu.json */
+/* nowrap: 3 nút luôn nằm MỘT hàng trên màn hình rộng. Màn hình hẹp (<= 1280px) header xếp dọc nên cho xuống dòng (xem media bên dưới). */
+#actions { display: flex; justify-content: flex-end; align-items: center; gap: 9px; flex-wrap: nowrap; white-space: nowrap; }
+/* Cả ba nút dùng CHUNG một kiểu (nền --ink, chữ kem) và cùng transition, nên
+   đồng màu ở mọi trạng thái. Trước đây 2 nút "outline" nền trong suốt còn
+   nút Tripadvisor "solid" nền đặc -> lệch màu. Hover: chuyển sang coral. */
+.solid-btn { padding: 11px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); transition: .2s ease; }
+.solid-btn:hover { background: var(--coral); border-color: var(--coral); }
+
+/* ===================== Trang chủ + Um okkur ===================== */
+/* Ảnh bo tròn kiểu "viên thuốc" - trước đây là rule img toàn cục, giờ chỉ áp
+   cho ảnh nội dung để không ảnh hưởng ảnh trong thẻ nổi bật / section. */
+.photos { display: grid; gap: 24px; max-width: 44rem; margin: 40px auto 0; }
+.photos img, .about img { width: 100%; border-radius: clamp(32px, 10vw, 96px); }
+.about { max-width: 850px; margin: 40px auto 0; font: 400 17px/1.75 var(--sans); }
+.about img { margin: 24px 0; }
+blockquote { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--coral); font-style: italic; opacity: .8; }
+
+/* ===================== Phần giới thiệu trang thực đơn ===================== */
+.menu-intro { width: min(850px, 100%); margin: 40px auto 25px; }
+.kicker { color: var(--coral); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
+h1 { margin: 8px 0 18px; font: clamp(38px, 6vw, 66px)/.98 var(--display); letter-spacing: -.045em; }
+.menu-toolbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.language-switch { display: flex; flex-wrap: wrap; gap: 4px; }  /* 4 nút: xuống dòng được trên màn hình hẹp */
+/* Nút chuyển ngôn ngữ là <a> (link sang trang kia), không phải <button>:
+   mỗi ngôn ngữ có URL riêng, đúng cấu trúc 2 trang của repo. */
+.language-switch a { border: 1px solid var(--line); padding: 9px 13px; font: 10px var(--mono); text-transform: uppercase; }
+.language-switch a.active, .language-switch a:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.menu-note { font: 10px var(--mono); opacity: .7; }
+#status, .load-error { padding: 30px; font: 13px var(--mono); }
+
+/* ===================== Món nổi bật ===================== */
+.featured-block { margin: 30px 0 78px; }
+.section-label { margin: 0 0 16px; color: var(--coral); font: 25px var(--display); text-transform: uppercase; }
+/* grid-auto-flow: column -> tự chia đều cho BẤT KỲ số thẻ nào (4, 5...);
+   cột cố định repeat(5) sẽ để trống một ô khi chỉ có 4 thẻ. */
+.featured-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 17px; }
+.feature-card { --r: 100px; /* bán kính bo góc; chữ bên dưới tính lề theo đúng số này */
+  position: relative; height: clamp(230px, 32vw, 380px); border-radius: var(--r); overflow: hidden; isolation: isolate; background: #d6c6ae; }
+.feature-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.feature-card:hover img { transform: scale(1.07); }
+.feature-shade { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(12,20,22,.78)); z-index: 1; }
+/* Chữ nằm trong MỘT khối .feature-text (tag + tên xếp dọc) thay vì 2 phần tử
+   absolute riêng: tên món dài xuống 2 dòng sẽ đẩy tag lên, không đè nhau.
+   Lề trái/phải = một phần bán kính bo góc (--r): góc tròn cắt vào trong theo
+   hình cung nên chữ sát mép (18px như cũ) bị che mất chữ cái đầu. 0.42*r đủ để
+   chữ nằm hẳn trong phần ảnh còn hiển thị ở mọi cỡ thẻ. */
+.feature-text { position: absolute; z-index: 2; left: calc(var(--r) * .42); right: calc(var(--r) * .3); bottom: 34px; display: flex; flex-direction: column; gap: 6px; color: white; }
+.feature-tag { font: 9px var(--mono); text-transform: uppercase; opacity: .85; }
+.feature-title { font: 19px/1.1 var(--display); overflow-wrap: anywhere; }
+
+/* ===================== Thanh menu danh mục (sticky) ===================== */
+#nav {
+  position: sticky; top: 0; z-index: 10;      /* dính đầu trang khi cuộn, nằm trên nội dung */
+  display: flex; align-items: center;
+  gap: var(--nav-gap);
+  overflow-x: auto;                             /* màn hình hẹp: vuốt ngang thay vì xuống dòng */
+  overscroll-behavior-x: contain;               /* vuốt ngang không kéo cả trang theo */
+  padding: 12px 0;
+  background: var(--cream); border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+#nav::-webkit-scrollbar { display: none; }
+/* Căn giữa khi đủ chỗ, vẫn cuộn được từ mục đầu khi tràn. Không dùng
+   justify-content:center vì khi nội dung dài hơn khung, phần bên trái bị
+   cắt và không cuộn tới được; margin:auto chỉ "ăn" khoảng trống dư. */
+#nav a:first-child { margin-left: auto; }
+#nav a:last-child { margin-right: auto; }
+#nav a {
+  position: relative;                           /* làm mốc cho gạch chân ::after */
+  flex: 0 0 auto;                               /* không co lại -> chữ không bị bóp */
+  padding: 10px 2px 12px;                       /* vùng chạm ~40px, dễ bấm trên cảm ứng */
+  font: var(--nav-size)/1.2 var(--mono);
+  text-transform: uppercase; letter-spacing: .05em;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+/* Gạch chân luôn tồn tại nhưng thu về 0 (scaleX(0)), khi active mới bung ra.
+   Dùng transform thay vì đổi width/border để mượt và không làm chữ nhảy vị trí. */
+#nav a::after {
+  content: ""; position: absolute; left: 2px; right: 2px; bottom: 0;
+  height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .25s ease;
+}
+/* Mục đang xem / vừa bấm: đổi màu coral (cùng màu tiêu đề section) + gạch chân */
+#nav a.active, #nav a:hover { color: var(--coral); }
+#nav a.active::after { transform: scaleX(1); }
+
+/* ===================== Các nhóm món ===================== */
+/* scroll-margin-top: khi cuộn tới section/món, dừng ngay dưới thanh sticky */
+.menu-section { padding: 42px 0 55px; border-bottom: 1px dotted var(--line); scroll-margin-top: calc(var(--nav-h) + 8px); }
+.menu-item { scroll-margin-top: calc(var(--nav-h) + 24px); }   /* thẻ nổi bật link thẳng tới món */
+.section-heading { display: flex; align-items: baseline; gap: 15px; margin-bottom: 26px; }
+.section-number { color: var(--sage); font: 13px var(--mono); }
+.section-heading h2 { margin: 0; color: var(--coral); font: clamp(25px, 3vw, 34px) var(--display); text-transform: uppercase; }
+.section-count { margin-left: auto; font: 9px var(--mono); opacity: .6; text-transform: uppercase; }
+.section-layout { display: grid; grid-template-columns: 1.05fr .75fr; gap: clamp(30px, 5vw, 72px); align-items: start; }
+/* Nhóm chưa có ảnh trong src/img: không bịa ảnh khác, để danh sách một cột */
+.section-layout.no-photo { grid-template-columns: minmax(0, 1fr); max-width: 850px; }
+.items-list { display: grid; grid-template-columns: 1fr; }
+.menu-item { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; border-bottom: 1px solid rgba(32,57,75,.12); }
+/* flex:1 để khối tên + mô tả chiếm hết chỗ còn lại, nhờ đó đường chấm bên dưới kéo dài tới tận giá */
+.item-copy { flex: 1; min-width: 0; }
+.item-copy h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 5px; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .035em; }
+/* Đường chấm nối tên món -> giá (kiểu thực đơn truyền thống). Món không có giá thì ẩn (class no-price từ JS) */
+.item-copy h3::after { content: ""; flex: 1; min-width: 16px; border-bottom: 1px dotted rgba(32,57,75,.4); transform: translateY(-.28em); }
+.menu-item.no-price .item-copy h3::after { display: none; }
+/* Mô tả 11px -> 13px: dễ đọc hơn trên điện thoại và với khách lớn tuổi */
+.item-copy p { max-width: 560px; margin: 0; font: 13px/1.6 var(--mono); opacity: .72; }
+.item-prices { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.price { white-space: nowrap; font: 500 13px var(--mono); }
+.price small { margin-right: 8px; font-size: 11px; font-weight: 400; opacity: .55; }
+.section-photo { --r: 72px; position: sticky; top: calc(var(--nav-h) + 30px); margin: 0; overflow: hidden; border-radius: var(--r); aspect-ratio: .78; background: #d4c4ac; }
+.section-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Chú thích ảnh: cũng thụt lề theo bán kính bo góc (cùng lý do với .feature-text) */
+.section-photo figcaption { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px calc(var(--r) * .5) 26px; color: white; font: 10px var(--mono); background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+
+/* ---------- Bố cục nhóm theo loại ảnh ----------
+   ẢNH ĐỨNG: danh sách một bên, ảnh một bên, LUÂN PHIÊN trái/phải theo thứ tự nhóm (JS gắn
+   photo-left cho nhóm thứ 2, 4, 6...). Chỉ áp dụng trên màn hình rộng: điện thoại vẫn một cột. */
+@media (min-width: 761px) {
+  .section-layout.photo-left { grid-template-columns: .75fr 1.05fr; }
+  .section-layout.photo-left .section-photo { order: -1; }
+}
+/* NHÓM NHIỀU MÓN (JS gắn many khi > 14 món, vd. Bátar): danh sách chia 2 cột, ảnh dính bên cạnh, đỡ phải
+   cuộn dài. Chỉ khi màn hình đủ rộng (>= 1100px); hẹp hơn thì danh sách một cột như cũ. */
+@media (min-width: 1100px) {
+  .section-layout.many:not(.is-wide):not(.no-photo) { grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; }
+  .section-layout.many.photo-left:not(.is-wide):not(.no-photo) { grid-template-columns: 320px minmax(0, 1fr); }
+  .section-layout.many:not(.is-wide):not(.no-photo) .items-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+}
+/* ẢNH NGANG (JS gắn is-wide cho .menu-section và .section-layout): ảnh thành BANNER rộng hết khối nội
+   dung, tiêu đề nhóm (số + tên + số món) nằm đè lên ảnh như bìa tạp chí; danh sách bên dưới chia 2 cột.
+   Khung ảnh có tỉ lệ đúng bằng ảnh thật (JS đặt --ar, giới hạn 1.6-2.4) nên thấy trọn ảnh.
+   Selector dài để thắng quy tắc .section-photo của mobile (không cần !important). */
+.section-layout.is-wide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.section-layout.is-wide .section-photo { --r: clamp(32px, 5vw, 72px); position: relative; top: auto; order: -1; width: 100%; aspect-ratio: var(--ar, 2); }
+.section-layout.is-wide .section-photo::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(12,20,22,.82)); pointer-events: none; }
+.section-layout.is-wide .section-photo figcaption { display: none; }   /* tiêu đề trên ảnh đã thay chú thích */
+.section-heading.on-photo { position: absolute; z-index: 2; left: calc(var(--r) * .6); right: calc(var(--r) * .6); bottom: clamp(18px, 3vw, 38px); margin: 0; color: #fff; }
+.section-heading.on-photo .section-number { color: rgba(255,255,255,.75); }
+.section-heading.on-photo h2 { color: #fff; font-size: clamp(28px, 5vw, 62px); line-height: 1; }
+.section-heading.on-photo .section-count { color: #fff; opacity: .85; }
+@media (min-width: 900px) {
+  .section-layout.is-wide .items-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+}
+/* Ảnh phóng to (zoom) không được tràn ra ngoài khung bo góc */
+.section-photo, .feature-card, .section-break { overflow: hidden; }
+
+/* Dải ảnh ngang giữa hai nhóm (Bảng BREAKS trong menu.js) */
+.section-break { position: relative; margin: 0; padding: 28px 0 0; }
+.section-break img { width: 100%; height: clamp(200px, 30vw, 420px); object-fit: cover; border-radius: clamp(40px, 6vw, 100px); }
+/* Nhãn tên file khi mở trang với ?photos (chỉ dùng để kiểm tra, khách không thấy) */
+.photo-debug { position: absolute; top: 10px; left: 10px; z-index: 5; max-width: calc(100% - 20px); padding: 4px 8px; background: #000; color: #fff; font: 11px/1.3 var(--mono); border-radius: 4px; pointer-events: none; }
+
+/* ===================== Chân trang (JS đổ vào #info) ===================== */
+#info { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 30px; padding: 55px 0 65px; }
+/* Logo chân trang dùng CHÍNH class .logo của header (cùng cỡ chữ, viền chữ,
+   letter-spacing, căn giữa) nên giống hệt ở mọi cỡ màn hình; chỉ cần định vị
+   trong lưới của footer. */
+#info .logo { align-self: start; }
+.footer-label { display: block; margin-top: 8px; font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.footer-label { color: var(--coral); }
+#info p { margin: 8px 0 0; font: 11px/1.7 var(--mono); }
+#info a:hover { color: var(--coral); }
+.footer-links { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; font: 10px var(--mono); }
+
+/* ===== Giờ mở cửa ngày đặc biệt (nút và hộp thoại do menu.js tạo) ===== */
+.hours-btn { margin-top: 10px; padding: 10px 14px; border: 0; cursor: pointer; font: inherit;
+  background: var(--ink); color: var(--cream); transition: .2s ease; }
+.hours-btn:hover { opacity: .85; }
+.hours-dialog { width: min(440px, 90vw); max-height: 80vh; padding: 24px; border: 0; border-radius: 24px;
+  background: var(--cream); color: var(--ink); }
+.hours-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.hours-dialog h2 { margin: 0 0 12px; font-size: 20px; }
+.hours-dialog ul { list-style: none; margin: 0 0 16px; padding: 0; }
+.hours-dialog li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .15); }
+.hours-dialog li strong { white-space: nowrap; }
+
+/* ===================== Tablet (<= 1024px) ===================== */
+/* Header xếp dọc, căn giữa khi bề rộng < 1280px: logo (~230px) + 6 link menu (~370px) + 3 nút (~410-460px,
+   dài hơn ở tiếng Việt/Ba Lan) cần khoảng 1100-1150px nên dưới mức này một hàng không đủ chỗ. */
+@media (max-width: 1280px) {
+  .top { grid-template-columns: 1fr; justify-items: center; gap: 16px; padding: 22px 0 18px; min-height: 0; }
+  #actions { justify-content: center; flex-wrap: wrap; }
+  /* Header đã căn giữa logo -> footer cũng đặt logo ở hàng riêng, căn giữa (logo hai nơi luôn giống nhau) */
+  #info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #info .logo { grid-column: 1/-1; justify-self: center; }
+}
+@media (max-width: 1024px) {
+  /* 4-5 thẻ nổi bật quá chật -> vuốt ngang, lộ một phần thẻ kế tiếp để gợi ý */
+  .featured-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .feature-card { flex: 0 0 38%; height: 340px; scroll-snap-align: start; }
+}
+
+/* ===================== Mobile (<= 760px) ===================== */
+@media (max-width: 760px) {
+  .content { width: min(100% - 34px, 600px); }
+  .top { align-items: stretch; justify-items: stretch; }
+  .logo { align-self: center; justify-self: center; max-width: 100%; }
+  .logo b { font-size: clamp(27px, 8vw, 38px); }
+  .pages { flex-wrap: wrap; gap: 22px; }
+  /* Nút xếp một cột, chiếm hết bề ngang: dễ bấm bằng ngón cái */
+  #actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 8px; }
+  #actions a { display: flex; justify-content: center; align-items: center; min-height: 42px; padding: 10px 12px; font-size: 9px; line-height: 1.35; text-align: center; white-space: normal; }
+  .menu-intro { margin-top: 25px; }
+  h1 { font-size: clamp(38px, 10vw, 56px); line-height: 1; }
+  .menu-toolbar { align-items: flex-start; gap: 12px; flex-direction: column; }
+  .featured-block { margin-bottom: 50px; }
+  .featured-grid { margin-right: -17px; padding-right: 17px; }
+  .feature-card { --r: 80px; flex-basis: 62%; height: 300px; }
+  /* Thanh menu tràn sát mép màn hình (margin âm bù lề .content) */
+  #nav { margin: 0 -17px; padding: 8px 17px; }
+  .menu-section { padding: 34px 0 42px; }
+  .section-layout { grid-template-columns: 1fr; gap: 22px; }
+  /* Banner ảnh ngang trên điện thoại: tiêu đề nhóm xuống dòng được, bỏ số món cho đỡ chật */
+  .section-heading.on-photo { flex-wrap: wrap; }
+  .section-heading.on-photo .section-count { display: none; }
+  .section-photo { position: relative; top: auto; width: min(78%, 330px); aspect-ratio: .9; justify-self: center; }
+  #info { grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px 0; }
+}
+@media (max-width: 360px) {
+  .content { width: calc(100% - 28px); }
+  .pages { gap: 15px; }
+  .pages a { font-size: 9px; }
+  #actions a { font-size: 8px; }
+  .menu-note { font-size: 9px; }
+}
+/* Người dùng tắt hiệu ứng chuyển động -> không cuộn mượt, không animation */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

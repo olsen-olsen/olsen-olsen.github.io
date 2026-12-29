@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Menu - Olsen Olsen</title>
+<meta name="description" content="Menu Olsen Olsen Diner w Keflavíku na Islandii: hamburgery, kanapki, steki, ryby i dodatki." />
+<meta name="generator" content="Org Mode" />
+<meta name="theme-color" content="#fbf0df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="dist/style.css">
+<script src="src/scripts/menu.js" defer></script>
+</head>
+<body>
+<div id="content" class="content">
+<header class="top">
+  <a class="logo" href="index.html"><b>Olsen Olsen</b><span>Diner · síðan 1995 · Keflavík</span></a>
+  <nav class="pages">
+    <a href="matsedill.html" lang="is">Matseðill</a>
+    <a href="enskumatsedill.html" lang="en">English</a>
+    <a href="kinverskumatsedill.html" lang="zh-Hans">中文</a>
+    <a href="polskumatsedill.html" lang="pl">Polski</a>
+    <a href="vietnamskumatsedill.html" lang="vi">Tiếng Việt</a>
+    <a href="umokkur.html" lang="is">Um okkur</a>
+  </nav>
+  <div id="actions"></div>
+</header>
+
+<main>
+  <div class="menu-intro">
+    <span class="kicker">ŚWIEŻO PRZYGOTOWANE W KEFLAVÍKU</span>
+    <h1>Menu Olsen Olsen</h1>
+    <div class="menu-toolbar">
+      <div class="language-switch" aria-label="Język">
+        <a href="matsedill.html" lang="is" hreflang="is">ÍSLENSKA</a>
+        <a href="enskumatsedill.html" lang="en" hreflang="en">ENGLISH</a>
+        <a href="kinverskumatsedill.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a class="active" href="polskumatsedill.html" lang="pl" hreflang="pl" aria-current="page">POLSKI</a>
+        <a href="vietnamskumatsedill.html" lang="vi" hreflang="vi">TIẾNG VIỆT</a>
+      </div>
+      <span class="menu-note">WSZYSTKIE CENY W ISK · VAT WLICZONY</span>
+    </div>
+  </div>
+
+  <section class="featured-block" aria-labelledby="featured-title">
+    <h2 class="section-label" id="featured-title">POLECANE</h2>
+    <div class="featured-grid" id="featured-grid"></div>
+  </section>
+
+  <nav id="nav" aria-label="Kategorie"></nav>
+  <div id="menu" data-lang="pl"><p id="status">Ładowanie menu…</p></div>
+</main>
+<footer id="info"></footer>
+</div>
+</body>
+</html>

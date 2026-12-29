@@ -1,0 +1,15 @@
+#+TITLE: Um okkur - Olsen Olsen
+#+LANGUAGE: is
+#+SETUPFILE: src/parts/setup.org
+
+#+INCLUDE: "src/parts/header.org"
+
+#+BEGIN_EXPORT html
+<main class="about">
+  <p>Olsen Olsen hefur verið til síðan 1995. Var til húsa á Hafnargötu 17 en síðan fluttist staðurinn ofar á Hafnargötu 62.</p>
+  <img src="src/img/um-okkur.jpg" alt="Gamla húsnæði Olsen Olsen">
+  <p>Fjölskyldurekið fyrirtæki sem hefur alltaf haft þá stefnu að vinna allt frá grunni og þá erum við að meina allt kjöt, brauð, sósur og nánast allt unnið með okkar höndum.</p>
+  <blockquote>Fyrir okkur, maturinn er eins og tískur og hann breytist eftir tímanum. Við erum mjög stolt að við erum ein af þeim stöðum með bestum bátunum og hamborgurum hér á landi, þar sem allir íhlutir eru sérhannaðir og sérvaldir. Við blöndum saman amerískri og asískri matargerð til að elda og það gerir alla báta og hamborgara miklu betri og öðruvísi en á öllum öðrum stöðum hér á landinu.</blockquote>
+</main>
+<footer id="info"></footer>
+#+END_EXPORT

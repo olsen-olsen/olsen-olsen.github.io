@@ -1,0 +1,35 @@
+#+TITLE: 菜单 - Olsen Olsen
+#+LANGUAGE: zh-Hans
+#+DESCRIPTION: 冰岛凯夫拉维克 Olsen Olsen Diner 菜单：汉堡、潜艇堡、牛排、鱼和配菜。
+#+SETUPFILE: src/parts/setup.org
+#+HTML_HEAD: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+
+#+INCLUDE: "src/parts/header.org"
+
+#+BEGIN_EXPORT html
+<main>
+  <div class="menu-intro">
+    <span class="kicker">凯夫拉维克·新鲜现做</span>
+    <h1>Olsen Olsen 菜单</h1>
+    <div class="menu-toolbar">
+      <div class="language-switch" aria-label="语言">
+        <a href="matsedill.html" lang="is" hreflang="is">ÍSLENSKA</a>
+        <a href="enskumatsedill.html" lang="en" hreflang="en">ENGLISH</a>
+        <a class="active" href="kinverskumatsedill.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a>
+        <a href="polskumatsedill.html" lang="pl" hreflang="pl">POLSKI</a>
+        <a href="vietnamskumatsedill.html" lang="vi" hreflang="vi">TIẾNG VIỆT</a>
+      </div>
+      <span class="menu-note">所有价格均为冰岛克朗（ISK）· 含增值税</span>
+    </div>
+  </div>
+
+  <section class="featured-block" aria-labelledby="featured-title">
+    <h2 class="section-label" id="featured-title">招牌推荐</h2>
+    <div class="featured-grid" id="featured-grid"></div>
+  </section>
+
+  <nav id="nav" aria-label="菜品分类"></nav>
+  <div id="menu" data-lang="zh"><p id="status">菜单加载中…</p></div>
+</main>
+<footer id="info"></footer>
+#+END_EXPORT
