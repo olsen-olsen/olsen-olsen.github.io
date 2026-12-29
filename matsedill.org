@@ -1,0 +1,34 @@
+#+TITLE: Matseðill - Olsen Olsen
+#+LANGUAGE: is
+#+DESCRIPTION: Matseðill Olsen Olsen Diner í Keflavík: hamborgarar, bátar, steikur, fiskur og meðlæti.
+#+SETUPFILE: src/parts/setup.org
+
+#+INCLUDE: "src/parts/header.org"
+
+#+BEGIN_EXPORT html
+<main>
+  <div class="menu-intro">
+    <span class="kicker">NÝTT OG FERSKT Í KEFLAVÍK</span>
+    <h1>Olsen Olsen Matseðill</h1>
+    <div class="menu-toolbar">
+      <div class="language-switch" aria-label="Tungumál">
+        <a class="active" href="matsedill.html" lang="is" hreflang="is" aria-current="page">ÍSLENSKA</a>
+        <a href="enskumatsedill.html" lang="en" hreflang="en">ENGLISH</a>
+        <a href="kinverskumatsedill.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a href="polskumatsedill.html" lang="pl" hreflang="pl">POLSKI</a>
+        <a href="vietnamskumatsedill.html" lang="vi" hreflang="vi">TIẾNG VIỆT</a>
+      </div>
+      <span class="menu-note">ÖLL VERÐ Í ISK · VSK INNIFALIÐ</span>
+    </div>
+  </div>
+
+  <section class="featured-block" aria-labelledby="featured-title">
+    <h2 class="section-label" id="featured-title">VINSÆLT Á MATSEÐLINUM</h2>
+    <div class="featured-grid" id="featured-grid"></div>
+  </section>
+
+  <nav id="nav" aria-label="Flokkar"></nav>
+  <div id="menu" data-lang="is"><p id="status">Hleð matseðli…</p></div>
+</main>
+<footer id="info"></footer>
+#+END_EXPORT

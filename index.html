@@ -1,133 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="is">
-  <head>
-    <meta charset="UTF-8"/>
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /> -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Crimson+Text&family=Lora:wght@700&family=Monoton&family=Pacifico&family=Fredoka+One&family=Quicksand&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="dist/styles.css" />
-    <script type="application/json" src="./src/data/ham.json"></script>
-    <script type="application/json" src="./src/data/storham.json"></script>
-    <script type="application/json" src="./src/data/batar_left.json"></script>
-    <script type="application/json" src="./src/data/batar_right.json"></script>
-    <script type="application/json" src="./src/data/steikurogfiskur.json"></script>
-    <script type="application/json" src="./src/data/samlokur.json"></script>
-    <script type="application/json" src="./src/data/salat.json"></script>
-    <script type="application/json" src="./src/data/sosur.json"></script>
-    <script type="application/json" src="./src/data/medlaeti.json"></script>
-    <script type="application/json" src="./src/data/barnamatsedill.json"></script>
-    <title>Olsen Olsen</title>
-  </head>
-  <body>
-      <header>
-          <div class="header">
-              <div class="header__left">
-                  <a href="." class="header__title company">
-                      <span class="flicker-slow">Olsen Olsen</span>
-                      <span class="flicker-fast">DINER</span>
-                  </a>
-                  <!-- <div class="scene"> -->
-                  <!--   <div class="board"> -->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Olsen Olsen Diner</title>
+<meta name="generator" content="Org Mode" />
+<meta name="theme-color" content="#fbf0df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="dist/style.css">
+<script src="src/scripts/menu.js" defer></script>
+</head>
+<body>
+<div id="content" class="content">
+<header class="top">
+  <a class="logo" href="index.html"><b>Olsen Olsen</b><span>Diner · síðan 1995 · Keflavík</span></a>
+  <nav class="pages">
+    <a href="matsedill.html" lang="is">Matseðill</a>
+    <a href="enskumatsedill.html" lang="en">English</a>
+    <a href="kinverskumatsedill.html" lang="zh-Hans">中文</a>
+    <a href="polskumatsedill.html" lang="pl">Polski</a>
+    <a href="vietnamskumatsedill.html" lang="vi">Tiếng Việt</a>
+    <a href="umokkur.html" lang="is">Um okkur</a>
+  </nav>
+  <div id="actions"></div>
+</header>
 
-                  <!--     <span class="board__corner board__corner--tl"></span> -->
-                  <!--     <span class="board__corner board__corner--tr"></span> -->
-                  <!--     <span class="board__corner board__corner--bl"></span> -->
-                  <!--     <span class="board__corner board__corner--br"></span> -->
-
-                  <!--     <span class="board__names"> -->
-                  <!--       Olsen <span class="board__names--cyan">Olsen</span> -->
-                  <!--     </span> -->
-
-                  <!--     <div class="board__divider"> -->
-                  <!--       <span class="board__divider-line"></span> -->
-                  <!--       <span class="board__divider-dot"></span> -->
-                  <!--       <span class="board__divider-line"></span> -->
-                  <!--     </div> -->
-
-                  <!--     <span class="board__diner">Diner</span> -->
-                  <!--     <span class="board__since">— síðan 1995 —</span> -->
-
-                  <!--   </div> -->
-                  <!-- </div> -->
-
-              </div>
-              <div class="header__right">
-                  <ul class="header__right rightsection">
-                      <li class="rightsection--items">
-                          <a href="./matsedill.html" class="rightsection--title">Matseðill</a>
-                      </li>
-                      <li class="rightsection--items">
-                          <a href="./enskumatsedill.html" class="rightsection--title">English</a>
-                      </li>
-                      <li class="rightsection--items">
-                          <a href="./umokkur.html" class="rightsection--title">Um Okkur</a>
-                      </li>
-                  </ul>
-              </div>
-          </div>
-      </header>
-      <main>
-          <div class="container">
-            <div>
-              <!-- <br>
-                   <p class="tilkyningu_texti">Veitingastaður verður lokað mánudaginn 15.apríl vegna hreinsunar á loftræstikerfi, við opnum aftur á þriðjudaginn 16.04 frá 11:00-23:00. Við biðjumst velvirðingar á þeim óþægindum sem þetta kann að valda.</p>
-                   <br>
-                   <p class="tilkyningu_texti">We are closed on monday 15.april for maintainance, we sincerely apologize for the inconvenience this may have cause you. Our restaurant is open again on tuesday 16.04 from 11:00-23:00.</p>
-                   <br> -->
-            </div>
-            <div class="container__opentime">
-                 <h1>Opnunartími yfir jól og áramót</h1>
-                 <p>24.desember: 11:00 - 23:00</p>
-                 <p>25.desember: 11:00 - 18:00</p>
-                 <p>26.desember: 11:00 - 23:00</p>
-                 <p>31.desember: 11:00 - 21:00</p>
-                 <p>01.desember: 11:00 - 23:00</p>
-                 <h2>Gleðileg jól og farsælt komandi ár!</h2>
-                 </div>
-              <img class="olsen_image" alt="" src="./src/img/mynd2.jpg"/>
-              <img class="olsen_image" alt="" src="./src/img/batur1.jpg"/>
-              <img class="olsen_image" alt="" src="./src/img/ham1.jpg"/>
-              <div class="icon">
-                  <a href="https://www.facebook.com/oslenolsen/">
-                      <img class="icon_image" alt="vera með okkur í facebók" src="./src/img/facebook-square-brands.svg"/>
-                  </a>
-                  <a href="https://www.tripadvisor.com/Restaurant_Review-g189964-d4046875-Reviews-or40-Olsen_Olsen-Keflavik_Reykjanesbaer_Reykjanes_Peninsula.html">
-                      <img class="icon_image" alt="gefa einkunn og umsögn í tripadvisor" src="./src/img/tripadvisor-brands.svg"/>
-                  </a>
-                  <a href="https://www.google.com/search?q=olsen+olsen&sxsrf=ALeKk02OhnsIFNFycVkHrZGWAXv8cRoTjA%3A1616097474992&ei=wrBTYIb3O4X4kwXq4buwDQ&oq=olsen+olsen&gs_lcp=Cgdnd3Mtd2l6EAMyBggjECcQEzIGCAAQBxAeMgUIABDLATIFCAAQywEyBQgAEMsBMgUIABDLATIFCAAQywEyBQgAEMsBMgYIABAHEB4yBggAEAcQHlD3I1j3I2DuJmgAcAB4AIABxAKIAb4DkgEHMC4xLjAuMZgBAKABAaoBB2d3cy13aXrAAQE&sclient=gws-wiz&ved=0ahUKEwiG4Kyf0LrvAhUF_KQKHerwDtYQ4dUDCA0&uact=5">
-                      <img class="icon_image" alt="gefa einkunn og umsögn í google" src="./src/img/google-brands.svg"/>
-                  </a>
-              </div>
-          </div>
-      </main>
-      <footer>
-          <div class="footer_content">
-              <div class="footer_col above">
-                <p>Opnunar tímar: 11:00 - 23:00 alla daga</p>
-                <!-- <p>Opnunar tímar: 11:00 - 21:00 alla daga</p> -->
-                <!-- <p>Gleðileg jól og farsælt komandi ár</p> -->
-              </div>
-              <div class="footer_col below">
-                  <div class="col_items">
-            <a href="https://www.google.com/maps/place/Olsen+Olsen/@63.99976,-22.5502509,17z/data=!3m1!4b1!4m6!3m5!1s0x48d602219f40dfd3:0x763e1d4cf1e81969!8m2!3d63.99976!4d-22.5502509!16s%2Fg%2F1pp2vmj4h?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D">
-                          <img src="./src/img/map-marker-alt-solid.svg" alt="" />
-                          <p>Hafnargötu 62, 230 Reykjanesbæ</p>
-                      </a>
-                  </div>
-                  <div class="col_items">
-                      <a href="tel:3544214457">
-                          <img src="./src/img/phone-alt-solid.svg" alt="" />
-                          <p>+354 421 4457</p>
-                      </a>
-                  </div>
-                  <div class="col_items">
-                      <a href="mailto:olsen-olsen@simnet.is">
-                          <img src="./src/img/envelope-solid.svg" alt="" />
-                          <p>olsen-olsen@simnet.is</p>
-                      </a>
-                  </div>
-              </div>
-          </div>
-      </footer>
-  </body>
+<main class="photos">
+  <img src="src/img/salur.jpg" alt="Salurinn á Olsen Olsen">
+  <img src="src/img/batur.jpg" alt="Bátur">
+  <img src="src/img/borgari.jpg" alt="Hamborgari með frönskum">
+  <img src="src/img/beer.jpg" alt="Tuborg Classic bjór á Olsen Olsen" loading="lazy">
+</main>
+<footer id="info"></footer>
+</div>
+</body>
 </html>

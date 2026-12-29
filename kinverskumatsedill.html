@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>菜单 - Olsen Olsen</title>
+<meta name="description" content="冰岛凯夫拉维克 Olsen Olsen Diner 菜单：汉堡、潜艇堡、牛排、鱼和配菜。" />
+<meta name="generator" content="Org Mode" />
+<meta name="theme-color" content="#fbf0df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="dist/style.css">
+<script src="src/scripts/menu.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+</head>
+<body>
+<div id="content" class="content">
+<header class="top">
+  <a class="logo" href="index.html"><b>Olsen Olsen</b><span>Diner · síðan 1995 · Keflavík</span></a>
+  <nav class="pages">
+    <a href="matsedill.html" lang="is">Matseðill</a>
+    <a href="enskumatsedill.html" lang="en">English</a>
+    <a href="kinverskumatsedill.html" lang="zh-Hans">中文</a>
+    <a href="polskumatsedill.html" lang="pl">Polski</a>
+    <a href="vietnamskumatsedill.html" lang="vi">Tiếng Việt</a>
+    <a href="umokkur.html" lang="is">Um okkur</a>
+  </nav>
+  <div id="actions"></div>
+</header>
+
+<main>
+  <div class="menu-intro">
+    <span class="kicker">凯夫拉维克·新鲜现做</span>
+    <h1>Olsen Olsen 菜单</h1>
+    <div class="menu-toolbar">
+      <div class="language-switch" aria-label="语言">
+        <a href="matsedill.html" lang="is" hreflang="is">ÍSLENSKA</a>
+        <a href="enskumatsedill.html" lang="en" hreflang="en">ENGLISH</a>
+        <a class="active" href="kinverskumatsedill.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a>
+        <a href="polskumatsedill.html" lang="pl" hreflang="pl">POLSKI</a>
+        <a href="vietnamskumatsedill.html" lang="vi" hreflang="vi">TIẾNG VIỆT</a>
+      </div>
+      <span class="menu-note">所有价格均为冰岛克朗（ISK）· 含增值税</span>
+    </div>
+  </div>
+
+  <section class="featured-block" aria-labelledby="featured-title">
+    <h2 class="section-label" id="featured-title">招牌推荐</h2>
+    <div class="featured-grid" id="featured-grid"></div>
+  </section>
+
+  <nav id="nav" aria-label="菜品分类"></nav>
+  <div id="menu" data-lang="zh"><p id="status">菜单加载中…</p></div>
+</main>
+<footer id="info"></footer>
+</div>
+</body>
+</html>
