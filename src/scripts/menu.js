@@ -154,7 +154,7 @@ function onMissing(img, where, cleanup) {
 const FEATURED = [
   { id: "beikon-egg-borgari", photo: "beikoneggkrullu.png" },
   { id: "nautanudlusupa", photo: "pho" }, // thêm món này trong Excel (sheet items) thì thẻ mới hiện
-  { id: "olsen-olsen", photo: "batur" },
+  { id: "olsen-hradlestin", photo: "batur" },
   { id: "djupsteiktur-fiskur", photo: "fiskur.png" }
 ];
 
