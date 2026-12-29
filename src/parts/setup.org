@@ -1,9 +1,0 @@
-#+OPTIONS: toc:nil num:nil title:nil author:nil date:nil timestamp:nil
-#+OPTIONS: html-postamble:nil html-style:nil html-scripts:nil
-#+HTML_DOCTYPE: html5
-#+HTML_HEAD: <meta name="theme-color" content="#fbf0df">
-#+HTML_HEAD: <link rel="preconnect" href="https://fonts.googleapis.com">
-#+HTML_HEAD: <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-#+HTML_HEAD: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Young+Serif&display=swap">
-#+HTML_HEAD: <link rel="stylesheet" href="dist/style.css">
-#+HTML_HEAD: <script src="src/scripts/menu.js" defer></script>
