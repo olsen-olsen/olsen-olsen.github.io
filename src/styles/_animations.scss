@@ -1,0 +1,45 @@
+// Old Neon Light
+@keyframes flicker {
+  0%,
+  19.999%,
+  22%,
+  62.999%,
+  64%,
+  64.999%,
+  70%,
+  100% {
+    opacity: 0.99;
+  }
+
+  20%,
+  21.999%,
+  63%,
+  63.999%,
+  65%,
+  69.999% {
+    opacity: 0.4;
+  }
+}
+// ─── Flicker animations for Neon lights on top page ────────────────────────────────────
+// @keyframes flicker-pink {
+//   0%, 100% { opacity: 1; }
+//   88%       { opacity: 1; }
+//   89%       { opacity: 0.2; }
+//   90%       { opacity: 1; }
+//   95%       { opacity: 0.72; }
+//   96%       { opacity: 1; }
+// }
+
+// @keyframes flicker-cyan {
+//   0%, 100% { opacity: 1; }
+//   55%       { opacity: 1; }
+//   56%       { opacity: 0.4; }
+//   57%       { opacity: 1; }
+// }
+
+// @keyframes flicker-since {
+//   0%, 100% { opacity: 1; }
+//   88%       { opacity: 1; }
+//   89%       { opacity: 0.2; }
+//   90%       { opacity: 1; }
+// }

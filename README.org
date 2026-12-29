@@ -1,48 +1,20 @@
-#+TITLE: Website Olsen Olsen Diner
-
-* Cấu trúc
-- index, matsedill, enskumatsedill, umokkur (.org, .html): trang chủ, thực đơn IS, thực đơn EN, giới thiệu
-- OlsenOlsen_menu.xlsx: dữ liệu gốc, sửa ở đây
-- excel_to_json.py: chuyển Excel thành src/data/menu.json
-- dist/style.css: giao diện (viết tay, sửa trực tiếp). Cỡ chữ/khoảng cách thanh danh mục chỉnh ở =--nav-size=, =--nav-gap= đầu file
-- src/scripts/menu.js: đọc JSON, hiện nút header, thẻ nổi bật, thanh danh mục (tự đổi màu + gạch chân khi cuộn), thực đơn và chân trang
-- src/data/menu.json: tự tạo, không sửa tay
-- src/img/: ảnh
-- src/parts/: phần dùng chung, gồm head (setup.org) và header (header.org)
-
-* Xem trang trên máy
-Mở cửa sổ lệnh trong thư mục web, chạy =py -m http.server= (Mac: =python3 -m http.server=), rồi mở http://localhost:8000
-
-* Cập giờ mở cửa
-=python3 hours_to_json.py= cần mỗi khi đổi giờ đặc biệt
-
-* Cập nhật món, giá
-Sửa Excel, lưu, rồi chạy =py excel_to_json.py= (Mac: =python3=).
-Lần đầu cần: =py -m pip install openpyxl=
-
-* Sửa khung trang
-Mở file .org trong Emacs, bấm C-c C-e h h. Nếu sửa src/parts thì export lại cả 4 trang.
-Không sửa trực tiếp file .html.
-
-* Đổi ảnh
-Chép ảnh mới vào src/img, giữ đúng tên file.
-Ảnh từng nhóm món và các thẻ "Vinsælt / Featured" khai báo ở đầu src/scripts/menu.js (=PHOTOS= và =FEATURED=). Nhóm chưa có ảnh sẽ hiện danh sách một cột. Thêm ảnh mới: chép file vào src/img rồi thêm một dòng vào hai danh sách đó.
-
-* Ghi chú thiết kế
-- Chuyển ngôn ngữ là link giữa matsedill.html và enskumatsedill.html (mỗi ngôn ngữ một URL), không đổi ngôn ngữ bằng JS.
-- Font nạp bằng <link> trong src/parts/setup.org (Archivo, DM Mono, Young Serif). Font Awesome và các font cũ đã bỏ vì không còn dùng.
-- Nút header (chỉ đường, Google, Tripadvisor) và chân trang đều lấy từ menu.json (restaurant), sửa trong sheet restaurant của Excel.
-
-* Khi đưa lên mạng
-Không tải lên các file .xlsx, .py, .org và thư mục src/parts.
-
-* Ngôn ngữ (is / en / zh / pl / vi)
-- Bốn trang thực đơn: matsedill.html (Iceland), enskumatsedill.html (Anh), kinverskumatsedill.html (Trung), polskumatsedill.html (Ba Lan), vietnamskumatsedill.html (Việt). Mỗi trang là một file .org, chỉ khác phần chữ cố định (tiêu đề, mô tả, nhãn).
-- Tiếng Iceland và Anh nằm trong OlsenOlsen_menu.xlsx. Tiếng Trung, Ba Lan và Việt nằm ở file riêng OlsenOlsen_translations.xlsx (sheet restaurant, categories, items; khóa nối là item_id / category_id). Cột _en màu xám chỉ để tham khảo. Dịch tên nhóm, tên món, thành phần/mô tả và chữ "mỗi ngày"; tên thương hiệu (Olsen..., Sticky Fingers) để nguyên. Ô trống = hiện tiếng Anh.
-- python3 excel_to_json.py gộp cả hai file vào src/data/menu.json. Món mới thêm ở file chính mà chưa dịch vẫn hiện bình thường, bằng tiếng Anh, trên trang zh/pl; script liệt kê các món chưa dịch.
-- Bản dịch zh/pl soạn tự động, nên nhờ người bản ngữ xem lại.
-- Chữ cố định của giao diện (nút, chân trang, "5 pozycji"...) nằm ở =UI= đầu src/scripts/menu.js. Thêm ngôn ngữ mới: thêm một khối vào =UI=, một cặp cột trong file dịch, một file .org (sao chép từ polskumatsedill.org) và một link trong src/parts/header.org.
-- Trang tiếng Trung nạp thêm Noto Sans/Serif SC (dòng #+HTML_HEAD trong kinverskumatsedill.org); các trang khác không tải font này.
-- Dòng chữ dưới logo ("Diner · síðan 1995 · Keflavík") đổi theo ngôn ngữ trang nhờ =UI.xx.since= trong menu.js; logo header và chân trang dùng cùng một hàm.
-- Món chưa có giá (vd. nautanudlusupa) vẫn hiện nhưng không có số giá; script in cảnh báo. Điền cột price trong Excel rồi chạy lại script.
-- Ảnh: PHOTOS (ảnh theo nhóm) và FEATURED (thẻ nổi bật) ở đầu menu.js; beer.jpg dùng ở trang chủ (index.org).
+* Project Try Github my HomePage
+** Styles
+*** CSS
+**** Ideal of neon fliker animation
+- An ideal of neon flicker animation is borrowed from https://codepen.io/DevchamploO/pen/NBWBGq
+**** Old font
+$font-main: 'Crimson Text', serif;
+$font-header-title: 'Lora', serif;
+$font-header-neon: 'Monoton', cursive;
+$font-main-title: "Allura", cursive;
+*** SCSS
+Variables (_variables.scss) → reusable values
+Mixins (_mixins.scss) → reusable CSS patterns
+Functions (_functions.scss) → reusable calculations
+** Node
+*** SCSS
+npx sass ./src/styles/styles.scss ./dist/styles.css
+*** Browser-sync
+npx browser-sync start --server --files "."
+** Js

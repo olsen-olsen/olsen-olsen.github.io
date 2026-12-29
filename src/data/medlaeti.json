@@ -1,0 +1,22 @@
+{
+  "OM008" : [950, "Franskar 1/2"],
+  "OM002" : [2050, "Franskar 1/1"],
+  "OM016" : [1100, "Krullur 1/4"],
+  "OM010" : [1550, "Krullur 1/2"],
+  "OM004" : [2290, "Krullur 1/1"],
+  "OM017" : [950, "Sveita 1/4"],
+  "OM011" : [1470, "Sveita 1/2"],
+  "OM005" : [2050, "Sveita 1/1"],
+  "OM018" : [1100, "Sæta 1/4"],
+  "OM012" : [1550, "Sæta 1/2"],
+  "OM006" : [2290, "Sæta 1/1"],
+  "OM009" : [850, "Laukhringir Lítill"],
+  "OM003" : [1440, "Laukhringir Stór"],
+  "OM026" : [2150, "Ostastangir"],
+  "OM027" : [2350, "Jalapeno Ostabombur"],
+  "OM028" : [3190, "Kjúklingalundir"],
+  "OM029" : [2790, "Buffalo Vængir"],
+  "OM030" : [2790, "Buffalo Naggar"],
+  "OM031" : [2590, "Tempura Rækjur"],
+  "OM032" : [2490, "Blómkálsvængir"]
+}

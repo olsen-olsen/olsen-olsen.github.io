@@ -1,0 +1,284 @@
+@use "variables" as *;
+
+.title {
+  font-family: $font-main-title;
+  color: #C84B7D;
+
+  &.menusection {
+    font-size: 3rem;
+    margin: 32px 0 12px 0;
+    text-shadow: 2px 3px 0 #FFD6E7;
+    line-height: 1;
+
+    &.batar {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  &__opentime {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.8em;
+  }
+
+  &_items_list {
+    // border-style: solid;
+    flex-direction: row;
+  }
+
+  &_items {
+    margin: 10px 10px 10px 10px;
+
+    &.batar {
+      margin: 0;
+      display: flex;
+      flex-direction: row;
+
+      &_left .lysing {
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  // Taka út comment fyrir neðsta partur líka
+  .tilkyningu_texti {
+    font-size: 1.5em;
+    text-align: center;
+    -webkit-animation: rainbow 5s infinite;
+    -ms-animation: rainbow 5s infinite;
+    animation: rainbow 8s infinite;
+  }
+
+  .olsen_image {
+    width: 100%;
+    padding: 20px 0 20px 0;
+    border-radius: 125px;
+  }
+
+  .icon {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin: 20px 0 5px 0;
+
+    &_image {
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0 5px 0 5px;
+    }
+  }
+}
+
+.menu {
+  &_image .imageList {
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    // width: 100rem;
+    // height: 100rem;
+    // object-fit: cover;
+    // height: 500px;
+
+    img {
+      width: 100%;
+      padding: 20px 0 20px 0;
+      border-radius: 125px;
+    }
+  }
+
+  &_image .buttonList {
+    display: flex;
+    justify-content: center;
+
+    .buttons {
+      background-color: red;
+      padding: 0.65rem;
+      border-radius: 50%;
+    }
+  }
+
+  &_list {
+    // border-style: solid;
+    justify-content: space-around;
+
+    /* flex-wrap: wrap; */
+    margin: 10px 10px 10px 10px;
+    width: 45%;
+
+    &.batar {
+      width: 100%;
+    }
+  }
+}
+
+.nafn {
+  font-family: $font-nafn-header;
+  font-weight: 400;
+  font-size: 1.2rem;
+}
+
+.lysing {
+  color: #8A7A8A;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 2px 0 4px 0;
+}
+
+.verd {
+  font-family: $font-nafn-header;
+  font-size: 0.95rem;
+  color: #2BAA95;
+  font-style: normal;
+
+  &_litill {
+    font-family: $font-nafn-header;
+    font-size: 0.95rem;
+    font-size: 0.95rem;
+    color: #2BAA95;
+    margin-right: 30px;
+    font-style: normal;
+  }
+
+  &_stor {
+    font-family: $font-nafn-header;
+    font-size: 0.95rem;
+    color: #2BAA95;
+    font-style: normal;
+  }
+
+  &_storoglitill {
+    display: flex;
+  }
+}
+
+.footer {
+  max-width: 100%;
+
+  &_content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: 40px 20px 40px 20px;
+  }
+}
+
+.story {
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &_image {
+    width: 100%;
+    padding: 20px 0 20px 0;
+    border-radius: 125px;
+    // z-index: 1;
+  }
+
+  &_telling {
+    background: #1A1A1A;
+    color: #FFF6E0;
+    border-left: 6px solid #FF3CAC;
+    padding: 22px 24px;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+}
+
+.starline {
+  display: flex;
+
+  .star {
+    width: 50%;
+    height: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Tilkynninga_texti */
+
+/* Chrome, Safari, Opera */
+
+@-webkit-keyframes rainbow {
+  0% {
+    color: orange;
+  }
+
+  10% {
+    color: purple;
+  }
+
+  20% {
+    color: red;
+  }
+
+  30% {
+    color: cadetblue;
+  }
+
+  // 40% {color: yellow;}
+
+  50% {
+    color: coral;
+  }
+
+  60% {
+    color: green;
+  }
+
+  // 70% {color: cyan;}
+
+  80% {
+    color: deeppink;
+  }
+
+  90% {
+    color: dodgerblue;
+  }
+
+  100% {
+    color: orange;
+  }
+}
+
+/* Internet Explorer */
+@-ms-keyframes rainbow{
+   0%{color: orange;}
+  10%{color: purple;}
+  20%{color: red;}
+  30%{color: cadetblue;}
+  // 40%{color: yellow;}
+  50%{color: coral;}
+  60%{color: green;}
+  // 70%{color: cyan;}
+  80%{color: deeppink;}
+  90%{color: dodgerblue;}
+  100%{color: orange;}
+}
+
+/* Standar Syntax */
+@keyframes rainbow{
+    0%{color: orange;}
+  10%{color: purple;}
+  20%{color: red;}
+  30%{color: cadetblue;}
+  // 40%{color: yellow;}
+  50%{color: coral;}
+  60%{color: green;}
+  // 70%{color: cyan;}
+  80%{color: deeppink;}
+  90%{color: dodgerblue;}
+  100%{color: orange;}
+}
