@@ -17,3 +17,10 @@ olsen_wolt.org
 olsen_wolt.md
 olsen_wolt.tex
 olsen_wolt.pdf
+
+
+# main
+*.xlsx
+*.org
+!README.org
+*.py
