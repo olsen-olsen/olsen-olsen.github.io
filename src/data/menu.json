@@ -505,22 +505,22 @@
             "vi": "Philadelphia Olsen"
           },
           "description": {
-            "is": "Þunnt sneitt nautakjöt með svissuðum lauk, bræddum osti, asíum, steiktum lauk og Olsen sósu.",
-            "en": "Thin sliced roast beef, sautéed onions, cheese, crystal pickles, crispy onions and Olsen sauce.",
-            "zh": "薄切烤牛肉、炒洋葱、芝士、酸黄瓜片、脆洋葱和Olsen酱。",
-            "pl": "Cienko krojona pieczeń wołowa, podsmażona cebula, ser, ogórki konserwowe, chrupiąca cebulka i sos Olsen.",
-            "vi": "Thịt bò nướng thái mỏng, hành tây xào, phô mai, dưa chuột muối, hành tây giòn và sốt Olsen."
+            "is": "Nautastrimplar, þunnt sneitt nautakjöt með svissuðum lauk, bræddum osti, asíum, stökkum steiktum lauk og Olsen-sósu.",
+            "en": "Beef strips, thinly sliced roast beef with sautéed onions, melted cheese, pickles, crispy fried onions, and Olsen sauce.",
+            "zh": "牛肉条，配以薄切烤牛肉、炒洋葱、融化的奶酪、酸黄瓜、香脆炸洋葱和 Olsen 酱。",
+            "pl": "Paski wołowiny, cienko krojona pieczeń wołowa z podsmażoną cebulą, roztopionym serem, piklami, chrupiącą smażoną cebulką i sosem Olsen.",
+            "vi": "Thịt bò thái sợi, thịt bò nướng thái lát mỏng, ăn kèm hành tây xào, phô mai tan chảy, dưa chuột muối, hành phi giòn và sốt Olsen."
           },
           "weightGrams": null,
           "pieces": null,
           "prices": [
             {
               "size": "6in",
-              "amount": 2195
+              "amount": 2295
             },
             {
               "size": "12in",
-              "amount": 2890
+              "amount": 2990
             }
           ]
         },
