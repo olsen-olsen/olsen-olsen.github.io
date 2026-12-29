@@ -91,23 +91,23 @@ const IMG_URL = new URL("../img/", DATA_URL);
 // Nhóm không có dòng nào ở đây (hoặc đặt null) -> hiện danh sách một cột, không ảnh.
 const PHOTOS = {
   // 01 Hamborgarar (Burgers)
-  hamborgarar: "hamborgari",
+  hamborgarar: "hamborgari.webp",
   // 02 Stór hamborgarar (Big Burgers)
-  "stor-hamborgarar": "countryhonk",
+  "stor-hamborgarar": "countryhonk.webp",
   // 03 Bátar (Hoagies)
   batar: "hoagies",
   // 04 Steikur og Fiskur (Steak and Fish, gồm cả Phở)
   // Ảnh ngang (nautasteikur) -> tự dùng khung ngang để thấy trọn ảnh. Muốn khung đứng + phóng vào
   // phần ngon nhất thì đổi thành: { file: "nautasteikur", shape: "tall", focus: "65% 35%", zoom: 1.2 }
-  "steikur-og-fiskur": "nautasteikur",
+  "steikur-og-fiskur": "nautasteikur.webp",
   // 05 Samlokur (Sandwiches)        <- chép file src/img/samlokur.jpg
-  samlokur: "samlokur",
+  samlokur: "samlokur.webp",
   // 06 Salat (Salads)               <- chép file src/img/salat.jpg
-  salat: "salat",
+  salat: "salat.webp",
   // 07 Barnamatseðill (Kids menu)   <- chép file src/img/barnamatsedill.jpg
   barnamatsedill: "barnamatsedill",
   // 08 Meðlæti (Sides)              <- đã bỏ bao.jpg; chép file src/img/medlaeti.jpg
-  medlaeti: "kjuklingalundir2",
+  medlaeti: "kjuklingalundir2.webp",
   // 09 Sósur (Sauces)               <- chép file src/img/sosur.jpg
   sosur: "beer",
   // 10 Eftirréttir (Desserts)       <- chép file src/img/eftirrett.jpg
@@ -152,10 +152,10 @@ function onMissing(img, where, cleanup) {
 // ---- Bảng 2: thẻ "nổi bật" ở đầu trang: món nào (id món trong Excel) + ảnh nào. Chọn các món
 // có ảnh thật khớp với món đó; thêm/bớt dòng thoải mái, lưới tự chia đều.
 const FEATURED = [
-  { id: "beikon-egg-borgari", photo: "beikoneggkrullu" },
+  { id: "beikon-egg-borgari", photo: "beikoneggkrullu.webp" },
   { id: "nautanudlusupa", photo: "pho" }, // thêm món này trong Excel (sheet items) thì thẻ mới hiện
   { id: "olsen-hradlestin", photo: "batur" },
-  { id: "djupsteiktur-fiskur", photo: "fiskur" }
+  { id: "djupsteiktur-fiskur", photo: "fiskur.webp" }
 ];
 
 let data = null;
